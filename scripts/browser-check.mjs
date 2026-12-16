@@ -1,4 +1,4 @@
-import { chromium } from 'playwright'
+import { chromium, webkit } from 'playwright'
 import AxeBuilder from '@axe-core/playwright'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -21,7 +21,9 @@ try {
   const [line] = await once(child.stdout, 'data')
   const base = String(line).trim().split(' ').pop()
   assert.match(base, /^http:\/\/127\.0\.0\.1:\d+$/)
-  browser = await chromium.launch({ executablePath: process.env.CHROME_PATH })
+  browser = process.argv.includes('--webkit')
+    ? await webkit.launch()
+    : await chromium.launch({ executablePath: process.env.CHROME_PATH })
   const context = await browser.newContext({ baseURL: base, reducedMotion: 'reduce' })
   await context.addInitScript(() => {
     Object.defineProperty(navigator, 'share', { value: undefined })
@@ -85,6 +87,7 @@ try {
       await p.click('.watch')
       await p.waitForFunction(() => document.querySelector('.cinema video').currentTime > 0)
       await p.keyboard.press('Escape')
+      await p.waitForSelector('.watch:focus')
       await p.click('.guide-overview button')
       assert.equal(await p.inputValue('form select'), route.trip.name)
       await p.keyboard.press('Escape')
@@ -121,6 +124,10 @@ try {
   await p.click('#explore')
   await p.waitForURL('**/destinations/japan/')
   await p.click('.guide-overview button')
+  // Measure contrast after the dialog has faded in.
+  await p.locator('dialog[open]').evaluate(async (dialog) => {
+    await Promise.all(dialog.getAnimations().map((animation) => animation.finished))
+  })
   await audit('quote')
   await p.fill('form [name=name]', 'Website test')
   await p.fill('form [name=email]', 'test@example.org')
@@ -132,7 +139,7 @@ try {
   await p.waitForSelector('#thanks:visible')
   assert.equal(JSON.parse(await readFile(join(store, 'enquiries.jsonl'), 'utf8')).destination, 'Japan')
   await p.keyboard.press('Escape')
-  assert.equal(await p.evaluate(() => document.activeElement.matches('.guide-overview button')), true)
+  await p.waitForSelector('.guide-overview button:focus')
   assert.deepEqual(faults, [])
   console.log('Browser checks passed')
 } finally {

@@ -22,3 +22,7 @@ The films are silent H.264 excerpts with matching poster frames and separate por
   - [Bali](https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80)
   - [Vietnam](https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80)
   - [Singapore](https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1200&q=80)
+
+## Travel notes
+
+Reference material for checking the suggested days and seasonal guidance includes [Vietnam Tourism on weather by region](https://vietnam.travel/things-to-do/weather-and-climate-vietnam/), [JNTO on luggage storage](https://www.japan.travel/en/plan/getting-around/luggage-storage/), [Indonesia Travel on seasons](https://www.indonesia.travel/in/en/general-information/weather-climate-seasons), [Gulmarg visitor information](https://divcomkashmir.jk.gov.in/tourist-place/gulmarg/), [Andaman and Nicobar shipping services](https://dss.andaman.gov.in/) and [Visit Singapore’s travel information](https://www.visitsingapore.com/travel-tips/essential-travel-information/).

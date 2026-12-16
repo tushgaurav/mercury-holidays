@@ -56,7 +56,13 @@ dialog.onclick = (e) => {
 }
 dialog.onclose = () => updatePlayback()
 
-all('[data-plan]').forEach((el) => (el.onclick = () => openPanel('#planning')))
+// WebKit doesn't always focus a clicked button. Set the return point for native dialogs.
+all('[data-plan]').forEach((el) => {
+  el.onclick = () => {
+    el.focus({ preventScroll: true })
+    openPanel('#planning')
+  }
+})
 form.onsubmit = async (e) => {
   e.preventDefault()
   const submit = $<HTMLButtonElement>('form button')
@@ -93,6 +99,7 @@ if (watch) {
   watch.onclick = () => {
     const path = matchMedia('(max-aspect-ratio: 3/4) and (max-width: 900px)').matches ? 'mobile/' : ''
     film.src = '/films/' + path + watch.dataset.film + '.mp4'
+    watch.focus({ preventScroll: true })
     player.showModal()
     film.play().catch(() => {
       /* Native controls remain available. */
