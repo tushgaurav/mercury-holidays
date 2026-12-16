@@ -325,3 +325,21 @@ body:has(header.open) .chat,
     bottom: calc(12px + env(safe-area-inset-bottom));
   }
 }
+.route-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px clamp(14px, 2vw, 38px);
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.route-actions .text-link {
+  margin: 0;
+  gap: 8px;
+  font-size: clamp(14px, 1.25vw, 18px);
+}
+@media (max-width: 370px) {
+  .route-actions .text-link {
+    gap: 4px;
+    font-size: 13px;
+  }
+}

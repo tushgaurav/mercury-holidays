@@ -47,7 +47,15 @@ test('internal links, anchors and templates resolve without JavaScript', () => {
     assert.ok(html.includes('href="https://wa.me/' + contact.phone.replace(/\D/g, '') + '"'))
     for (const [, link] of html.matchAll(/<a\s[^>]*?href="([/#][^"]*)"/g)) {
       if (link.startsWith('#')) assert.ok(html.includes('id="' + link.slice(1) + '"'), link)
-      else
+      else if (link.endsWith('.pdf')) {
+        assert.equal(link, '/itineraries/mercury-' + page.trip.id + '.pdf')
+        assert.equal(
+          readFileSync('public' + link)
+            .subarray(0, 5)
+            .toString(),
+          '%PDF-',
+        )
+      } else
         assert.ok(
           publicPages.some((p) => p.path === link),
           link,

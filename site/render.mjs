@@ -77,7 +77,8 @@ function guide(t) {
     </div>
     <section class="journey space">
       <div class="route-intro"><h2>Suggested itinerary</h2><p>${escape(guide.lead)}</p>
-      <div class="route-actions"><button class="share text-link" aria-live="polite"><svg viewBox="0 0 24 24"><path d="M8 9H5v12h14V9h-3M12 15V2m-5 5 5-5 5 5"/></svg><span>Share itinerary</span></button></div>
+      <div class="route-actions"><button class="share text-link" aria-live="polite"><svg viewBox="0 0 24 24"><path d="M8 9H5v12h14V9h-3M12 15V2m-5 5 5-5 5 5"/></svg><span>Share itinerary</span></button>
+      <a class="text-link" href="/itineraries/mercury-${t.id}.pdf" download><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg> Download PDF</a></div>
       ${routeMap(t, guide.days)}
       </div>
       <ol class="route">${t.route

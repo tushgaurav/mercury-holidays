@@ -16,7 +16,8 @@
     "cards": "node site/cards.mjs",
     "test:browser": "node scripts/browser-check.mjs",
     "predev": "node site/images.mjs",
-    "prebuild": "node site/images.mjs"
+    "prebuild": "node site/images.mjs",
+    "itineraries": "node site/itineraries.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
