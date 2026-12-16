@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10372f" />
+    <title>Mercury Holidays — You pack, we plan.</title>
+    <meta
+      name="description"
+      content="Plan a tailor-made holiday to Japan, Bali, Vietnam, Kashmir, Singapore or the Andaman Islands with Mercury Holidays. Browse suggested itineraries and request a quote."
+    />
+    <link rel="icon" href="/mercury.svg" />
+    <link rel="preload" as="image" href="/films/vietnam.jpg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.8" />
+      </symbol>
+    </svg>
+    <a href="#destinations" class="skip">Skip to destinations</a>
+    <main>
+      <section class="hero" id="home" aria-label="Featured holidays" aria-roledescription="carousel">
+        <div class="films" aria-hidden="true">
+          <video muted playsinline preload="none" poster="/films/vietnam.jpg" class="current"></video>
+        </div>
+        <header>
+          <a href="#home" class="brand" aria-label="Mercury Holidays home"></a>
+          <nav id="navigation" aria-label="Main">
+            <a href="#destinations">Destinations</a>
+            <a href="#about">About us</a>
+            <a href="#faq">FAQs</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <button class="pill white" data-plan>
+            Plan my trip <svg><use href="#diagonal" /></svg>
+          </button>
+          <button class="menu" aria-label="Open menu" aria-expanded="false" aria-controls="navigation">
+            <span></span><span></span>
+          </button>
+        </header>
+        <div class="feature" aria-live="off" aria-atomic="true">
+          <div class="caption">
+            <span class="location"
+              ><svg><use href="#pin" /></svg><span>Hạ Long Bay</span></span
+            >
+            <h1>Vietnam</h1>
+          </div>
+          <div class="summary">
+            <span class="facts">7–10 days <i></i> From $850</span>
+            <button class="pill outline" id="explore">
+              View itinerary <svg><use href="#diagonal" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="deck">
+          <a href="#destinations" class="down"
+            ><svg><use href="#arrow" /></svg> Scroll to explore</a
+          >
+          <div class="controls">
+            <button aria-label="Pause films" class="play">
+              <svg viewBox="0 0 20 20"><path d="M7 4v12m6-12v12" /></svg>
+            </button>
+            <span class="count">01</span>
+            <div class="progress"><span></span></div>
+            <span class="total">06</span>
+            <button aria-label="Previous destination" class="round prev">
+              <svg><use href="#arrow" /></svg>
+            </button>
+            <button aria-label="Next destination" class="round next">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="destinations" class="space">
+        <div class="section-head">
+          <h2>Destinations</h2>
+          <p>Choose a starting point. We’ll shape the route, stays and pace around you.</p>
+        </div>
+        <div class="trips"></div>
+      </section>
+      <section id="about" class="space">
+        <div class="intro">
+          <div>
+            <img alt="" src="/mercury.svg" width="90" height="67" />
+            <h2>You pack,<br />we plan.</h2>
+          </div>
+          <div>
+            <p>
+              At Mercury Holidays, we plan private trips across Asia. Tell us what you want more time
+              for, whether that’s a morning on Dal Lake or an extra night in Kyoto.
+            </p>
+            <button class="pill green" data-plan>
+              Plan my trip <svg><use href="#diagonal" /></svg>
+            </button>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Share your plans</h3>
+            <p>
+              Start with a place, a rough budget and the people coming along. Flexible dates are fine.
+            </p>
+          </li>
+          <li>
+            <h3>Make it yours</h3>
+            <p>
+              Review a day-by-day route and a quote with your planner. Swap a hotel or slow the pace
+              before you book.
+            </p>
+          </li>
+          <li>
+            <h3>Travel with support</h3>
+            <p>
+              We arrange your stays, transfers and activities. Once you’re away, you can reach us around
+              the clock.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section class="space" id="faq">
+        <h2>
+          Trip planning<br />
+          FAQs
+        </h2>
+        <div>
+          <details>
+            <summary>What does the starting price cover?</summary>
+            <p>
+              Prices are in US dollars and give you a starting budget. Your quote lists the
+              accommodation, transfers and activities included for your dates. Tell us if you’d like
+              flight options too.
+            </p>
+          </details>
+          <details>
+            <summary>Can I change the itinerary?</summary>
+            <p>
+              Yes. Every route here is a suggestion. We can change the number of nights, adjust the
+              hotels and build in free days or specific experiences.
+            </p>
+          </details>
+          <details>
+            <summary>Can I plan a trip without exact dates?</summary>
+            <p>
+              Yes. Tell us a month, a season or how long you have. We’ll help narrow down the dates
+              before checking availability.
+            </p>
+          </details>
+          <details>
+            <summary>How can I reach you during my trip?</summary>
+            <p>
+              For urgent help while travelling, call <a href="tel:+919876543210">+91 98765 43210</a> or
+              contact us on <a href="https://wa.me/919876543210">WhatsApp</a>. On-trip support is
+              available 24 hours a day.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer id="contact" class="space">
+      <div class="contact-head">
+        <img src="/images/fuji.jpg" loading="lazy" alt="" />
+        <h2>Where to next?</h2>
+        <button class="pill white" data-plan>
+          Plan my trip <svg><use href="#diagonal" /></svg>
+        </button>
+      </div>
+      <div class="contact-info">
+        <div>
+          <h3>Talk to a planner</h3>
+          <a href="tel:+919876543210">+91 98765 43210</a><a href="tel:+919123456789">+91 91234 56789</a>
+        </div>
+        <div>
+          <h3>Write to us</h3>
+          <a href="mailto:plan@mercuryholidays.com">plan@mercuryholidays.com</a
+          ><a href="mailto:info@mercuryholidays.com">info@mercuryholidays.com</a>
+        </div>
+        <div>
+          <h3>Office hours</h3>
+          <span>Monday to Saturday</span><span>9:30 am – 7:30 pm IST</span>
+        </div>
+        <a class="messenger" href="https://wa.me/919876543210" target="_blank" rel="noopener"
+          >Chat on WhatsApp <svg><use href="#diagonal" /></svg
+        ></a>
+      </div>
+      <div class="footer-base">
+        <a href="#home" class="brand" aria-label="Mercury Holidays home"></a
+        ><span>© 2026 Mercury Holidays</span
+        ><a href="#home"
+          >Back to top <svg><use href="#arrow" /></svg
+        ></a>
+      </div>
+    </footer>
+    <dialog aria-labelledby="panel-title">
+      <div class="panel">
+        <button class="round close" aria-label="Close" autofocus>
+          <svg><use href="#close" /></svg>
+        </button>
+        <section id="itinerary" hidden></section>
+        <section id="planning" hidden>
+          <h2>Plan my trip</h2>
+          <p>Share a few details so we can put together a route and a personalised quote.</p>
+          <form name="trip-enquiry" method="post" data-netlify="true" netlify-honeypot="website">
+            <input type="hidden" name="form-name" value="trip-enquiry" />
+            <input name="website" hidden tabindex="-1" autocomplete="off" />
+            <label
+              >Destination<select name="destination">
+                <option>Help me choose</option>
+              </select></label
+            >
+            <div class="fields">
+              <label>When<input name="dates" placeholder="Month or flexible" maxlength="80" /></label>
+              <label
+                >Travellers<input name="travellers" type="number" required min="1" max="100" value="2"
+              /></label>
+            </div>
+            <label
+              >Your name<input required name="name" autocomplete="name" maxlength="100" pattern=".*\S.*"
+            /></label>
+            <label
+              >Email<input required type="email" name="email" autocomplete="email" maxlength="254"
+            /></label>
+            <label
+              >Phone or WhatsApp (optional)<input
+                type="tel"
+                autocomplete="tel"
+                name="phone"
+                maxlength="30"
+                pattern="[+\(\) 0-9.\-]{7,30}"
+            /></label>
+            <label
+              >Anything else? (optional)<textarea
+                rows="2"
+                name="notes"
+                maxlength="1500"
+                placeholder="Budget, interests or special occasions"
+              ></textarea>
+            </label>
+            <p role="alert" hidden>
+              We couldn’t save your request. Please try again or
+              <a href="mailto:plan@mercuryholidays.com">email us</a>.
+            </p>
+            <button type="submit" class="pill green">
+              Request a quote <svg><use href="#diagonal" /></svg>
+            </button>
+            <small>We’ll use these details to contact you about this trip.</small>
+          </form>
+        </section>
+        <section id="thanks" hidden>
+          <img alt="" src="/mercury.svg" width="80" />
+          <h2>Enquiry received</h2>
+          <p>
+            Your trip details are with Mercury Holidays. We’ll follow up by email to help plan your
+            holiday.
+          </p>
+          <button class="pill green" data-close>Done</button>
+        </section>
+      </div>
+    </dialog>
+  </body>
+</html>
