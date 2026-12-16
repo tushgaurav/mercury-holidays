@@ -90,7 +90,9 @@ function shortlist(focus = true) {
     .join('  ·  ')
   layout.hidden = true
   results.hidden = false
-  history.replaceState(null, '', '#picks=' + answers.map((input) => input.value).join(','))
+  const fragment = '#picks=' + answers.map((input) => input.value).join(',')
+  $('.share').dataset.fragment = fragment
+  history.replaceState(null, '', fragment)
   if (focus) {
     $('.matches h2').focus({ preventScroll: true })
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -107,12 +109,23 @@ next.onclick = () => {
 }
 previous.onclick = () => showStep(step - 1)
 function reset(clear: boolean) {
+  delete $('.share').dataset.fragment
   history.replaceState(null, '', location.pathname + location.search)
   if (clear) quiz.querySelectorAll('input').forEach((input) => (input.checked = false))
   showStep(0)
 }
 $('.restart').onclick = () => reset(true)
 $('.edit').onclick = () => reset(false)
+// Skip links should move focus without losing a shortlist from the address bar.
+all('a[href="#top"], a[href="#content"]').forEach((link) => {
+  link.onclick = (event) => {
+    if (results.hidden) return
+    event.preventDefault()
+    const target = link.getAttribute('href') === '#top' ? $('.brand') : $('.matches h2')
+    target.focus({ preventScroll: true })
+    window.scrollTo({ top: 0 })
+  }
+})
 const saved = location.hash.match(/^#picks=([a-z0-9,]+)$/)?.[1].split(',')
 const choices = questions.map((q, i) =>
   Array.from(q.querySelectorAll('input')).find((el) => el.value === saved?.[i]),

@@ -32,3 +32,5 @@ Reference material for checking the suggested days and seasonal guidance include
 [Gallery credits](src/gallery.json) list each photograph, author, original Wikimedia Commons page and licence. Each is resized and converted to WebP. The corresponding source licence applies to the converted versions. The full-screen viewer links to the originals and licences. The remaining two images per gallery are the destination photograph and film still described above.
 
 The six map backgrounds are custom renders of [OpenFreeMap](https://openfreemap.org/) vector tiles using [OpenMapTiles](https://openmaptiles.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Lines join representative stops in order and do not give directions. The [WhatsApp icon](https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/whatsapp.svg) comes from Simple Icons.
+
+Holiday finder icons are from [Lucide](https://lucide.dev/). See the bundled [icon licence](public/lucide-license.txt).

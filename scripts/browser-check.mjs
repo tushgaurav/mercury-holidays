@@ -146,6 +146,8 @@ try {
   assert.equal(await p.locator('.match-card').count(), 3)
   assert.equal(await p.locator('.match-card').first().getAttribute('data-id'), 'andaman')
   assert.match(await p.locator('.tradeoff').last().textContent(), /Above your budget/)
+  await p.click('a[href="#top"]')
+  assert.ok(p.url().includes('#picks='))
   await p.click('.share')
   assert.equal(
     await p.evaluate(() => window.copied),

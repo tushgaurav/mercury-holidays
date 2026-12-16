@@ -139,8 +139,7 @@ if (share) {
   const original = $('.share span').textContent
   let timer: number
   share.onclick = async () => {
-    const url =
-      location.origin + location.pathname + (location.hash.startsWith('#picks=') ? location.hash : '')
+    const url = location.origin + location.pathname + (share.dataset.fragment || '')
     try {
       if (navigator.share) return await navigator.share({ url, title: document.title })
       await navigator.clipboard.writeText(url)

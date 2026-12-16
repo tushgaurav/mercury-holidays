@@ -9,6 +9,10 @@ const privacy = [
     'We use your enquiry to suggest routes, prepare a quote, answer questions and follow up about your travel plans. If you provide a phone number we may call or message you about the trip. This form does not sign you up for marketing.',
   ],
   [
+    'Holiday finder and estimates',
+    'The holiday finder and cost estimator run in your browser. Your shortlist link includes your five answers, including your budget range. Anyone with the link can see them. When you request a quote from the estimator, you can edit or remove the budget details in the form before sending it.',
+  ],
+  [
     'Storage and access',
     'Our planners use the information you send. The hosting and communication services that deliver the website, store requests and carry our replies may process your information. Enquiries stay in our records until removed. If you would like us to delete a request, contact us using the email address you supplied.',
   ],

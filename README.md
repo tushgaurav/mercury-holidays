@@ -1,6 +1,6 @@
 # Mercury Holidays
 
-A cinematic travel site with six itinerary guides, a month filter and a quote request form. The build writes HTML for all 13 public pages and a custom 404. The guides, prices, contact details and search metadata are available before JavaScript runs.
+A cinematic travel site with six itinerary guides, a holiday finder, route maps, photo galleries, group budget estimates and quote requests. The build writes HTML for all 14 public pages and a custom 404. The guides, prices, contact details and search metadata are available before JavaScript runs.
 
 ## Run locally
 
@@ -32,3 +32,14 @@ On Node, run `npm start` with HTTPS at the host or reverse proxy and a persisten
 Use the same trip ID for each film and poster under `public/films`, portrait film under `public/films/mobile` and original photograph under `public/images`. The development and production builds generate responsive WebP files under `public/optimized`.
 
 Run `npm run cards` after changing photography, trip names, lengths, prices or [card layouts](site/cards.mjs). Commit the updated 1200 × 630 JPEGs in `public/social` and rebuild. Each public page uses its own image for Open Graph and Twitter cards.
+
+
+## Updating trip planning tools
+
+The [holiday finder](src/finder.ts) ranks six trips by the selected budget, travel month, duration, interests and travel party. The three highest scores form the shortlist. The five answers are stored in the URL fragment when a visitor finishes. No account or server storage is involved. Update the destination preferences when adding a trip. The questions and labels live in [site/finder.mjs](site/finder.mjs).
+
+The [estimator](src/estimate.ts) currently assumes one advertised starting price per traveller. Confirm this assumption before launch. Each person's optional flight allowance is added once. Their daily spending allowance is multiplied by the number of days. No seasonal rates or hotel supplements are inferred. Nothing is submitted until the visitor sends the quote request.
+
+Use `npm run itineraries` with Chromium installed to regenerate all six [PDFs](public/itineraries) after price, route, contact, editorial or image changes. Check the two pages of each file and commit the generated copies. Rebuild to publish them. The Andaman PDF includes the same preview imagery as its guide.
+
+[Map points](src/map-points.json) are horizontal and vertical percentages on the local map images, in trip order. Update both when a route changes. Leader lines separate close pins on small screens. [Gallery data](src/gallery.json) includes captions, original links and credits. The first three photographs use a smaller WebP for the gallery strip. Check the original licences and retain credits when replacing files.
