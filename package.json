@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "node server.mjs --dev",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node site/build.mjs",
     "start": "node server.mjs",
     "preview": "node server.mjs",
     "enquiries": "node enquiries.mjs",

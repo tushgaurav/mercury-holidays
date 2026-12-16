@@ -1,3 +1,4 @@
+@import './pages.css';
 @import '@fontsource-variable/dm-sans/wght.css';
 @font-face {
   font-family: Montserrat;
@@ -279,7 +280,8 @@ nav a:after {
   letter-spacing: -0.025em;
   margin-bottom: clamp(22px, 2vw, 44px);
 }
-h1 {
+.place-name {
+  display: block;
   font-size: min(18vw, 31vh);
   line-height: 0.77;
   font-weight: 460;
@@ -287,19 +289,19 @@ h1 {
   margin-left: -0.045em;
   padding-right: 0.08em;
 }
-h1[data-id='andaman'] {
+.place-name[data-id='andaman'] {
   font-size: min(7.75vw, 17vh);
   letter-spacing: -0.056em;
   line-height: 0.92;
 }
-h1[data-id='singapore'] {
+.place-name[data-id='singapore'] {
   font-size: min(13.9vw, 26vh);
   line-height: 1;
 }
-h1[data-id='japan'] {
+.place-name[data-id='japan'] {
   line-height: 1;
 }
-h1[data-id='kashmir'] {
+.place-name[data-id='kashmir'] {
   font-size: min(17vw, 31vh);
 }
 .summary {
@@ -653,11 +655,6 @@ dialog[open] {
 .details {
   padding: 44px 38px;
 }
-#itinerary img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-}
 dialog h2 {
   font-size: 44px;
   line-height: 1.02;
@@ -685,7 +682,6 @@ dialog li p {
 #thanks img {
   margin-bottom: 24px;
 }
-#itinerary .pill,
 form .pill {
   width: 100%;
   margin-top: 10px;
@@ -916,13 +912,13 @@ button:disabled {
   .summary .pill {
     gap: 14px;
   }
-  h1 {
+  .place-name {
     font-size: 17vw;
   }
-  h1[data-id='singapore'] {
+  .place-name[data-id='singapore'] {
     font-size: 13.5vw;
   }
-  h1[data-id='andaman'] {
+  .place-name[data-id='andaman'] {
     font-size: 7.3vw;
   }
 }
@@ -982,20 +978,20 @@ button:disabled {
     width: 18px;
     height: 18px;
   }
-  h1,
-  h1[data-id='kashmir'] {
+  .place-name,
+  .place-name[data-id='kashmir'] {
     font-size: 24vw;
   }
-  h1[data-id='bali'],
-  h1[data-id='japan'] {
+  .place-name[data-id='bali'],
+  .place-name[data-id='japan'] {
     font-size: 29vw;
   }
-  h1[data-id='andaman'] {
+  .place-name[data-id='andaman'] {
     font-size: 15vw;
     max-width: 6.1em;
     line-height: 0.95;
   }
-  h1[data-id='singapore'] {
+  .place-name[data-id='singapore'] {
     font-size: 18vw;
   }
   .summary {

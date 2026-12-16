@@ -1,0 +1,329 @@
+.sr-only {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+main > header {
+  margin: 0 var(--edge);
+  padding-bottom: clamp(22px, 3.6vh, 50px);
+  border-bottom: 1px solid var(--line);
+}
+main > header .pill.white {
+  background: var(--pine);
+  color: white;
+}
+main > header nav a {
+  text-shadow: none;
+}
+nav a[aria-current='page']:after {
+  transform: scaleX(1);
+}
+footer.space.compact {
+  padding-top: 40px;
+}
+.directory h1,
+.missing h1 {
+  font:
+    500 clamp(56px, 8vw, 180px)/1 'DM Sans Variable',
+    sans-serif;
+  letter-spacing: -0.07em;
+  margin-left: -0.04em;
+}
+.directory .trip-name h2 {
+  font-size: clamp(23px, 2.2vw, 44px);
+  letter-spacing: -0.05em;
+  font-weight: 520;
+  line-height: 1.15;
+  margin: 0;
+}
+.missing p {
+  font-size: 20px;
+  margin: 26px 0;
+}
+.cover,
+.next-trip {
+  display: flex;
+  position: relative;
+  isolation: isolate;
+  background: #143c30;
+  color: white;
+  padding-inline: var(--edge);
+}
+.cover {
+  flex-direction: column;
+  min-height: clamp(490px, 72svh, 980px);
+}
+.cover > img,
+.next-trip > img,
+.cover:before,
+.next-trip:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.cover:before,
+.next-trip:before {
+  content: '';
+  background: linear-gradient(#021911ad, transparent 38%, #051711ab);
+  z-index: -1;
+}
+.cover[data-place='japan'] > img {
+  object-position: center 60%;
+}
+.cover[data-place='bali'] > img {
+  object-position: center 45%;
+}
+.guide-heading {
+  padding: 100px 0 4.2vw;
+  margin-top: auto;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  text-shadow: 0 1px 6px #0006;
+}
+.back svg {
+  rotate: 180deg;
+}
+.guide-heading h1 {
+  font-size: min(14.5vw, 26vh);
+  font-weight: 460;
+  letter-spacing: -0.074em;
+  line-height: 0.95;
+  margin: 24px 0 0 -0.045em;
+}
+.cover[data-place='andaman'] h1 {
+  font-size: min(7.5vw, 16vh);
+  letter-spacing: -0.062em;
+}
+.watch.pill {
+  position: absolute;
+  right: var(--edge);
+  bottom: 5vw;
+  gap: 12px;
+  background: #00130e44;
+  backdrop-filter: blur(8px);
+}
+.guide-overview {
+  padding: 2.8vw 0;
+  margin: 0 var(--edge);
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.guide-overview span,
+.next-trip span {
+  font-size: 15px;
+  display: block;
+}
+.guide-overview span {
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.guide-overview strong {
+  font-size: clamp(18px, 1.65vw, 36px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  font-weight: 520;
+}
+.journey {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 8%;
+  align-items: start;
+}
+.route-intro {
+  position: sticky;
+  top: 48px;
+}
+.journey h2 {
+  font-size: clamp(48px, 5.6vw, 124px);
+  max-width: 10ch;
+}
+.route-intro p {
+  font-size: clamp(20px, 1.8vw, 34px);
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+  margin: 28px 0 0;
+  max-width: 34ch;
+}
+.route {
+  padding: 0;
+  list-style: none;
+}
+.route li {
+  display: grid;
+  grid-template-columns: 18% 1fr;
+  gap: 4%;
+  padding: clamp(26px, 3vw, 54px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.route li:first-child {
+  padding-top: 6px;
+}
+.route li > span {
+  color: var(--muted);
+  font-size: clamp(14px, 1.2vw, 20px);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.3em;
+}
+.route p {
+  margin-top: 12px;
+  font-size: clamp(16px, 1.28vw, 23px);
+  max-width: 44ch;
+}
+.next-trip {
+  min-height: clamp(310px, 31vw, 600px);
+  align-items: end;
+  padding-bottom: 4vw;
+  justify-content: space-between;
+}
+.next-trip strong {
+  display: block;
+  font-size: clamp(48px, 7vw, 160px);
+  line-height: 1;
+  font-weight: 470;
+  letter-spacing: -0.068em;
+  margin: 14px 0 0 -0.045em;
+}
+.next-trip svg {
+  width: clamp(44px, 5.5vw, 112px);
+  height: auto;
+  align-self: flex-end;
+  stroke-width: 1.1;
+  transition: transform 0.24s var(--out);
+}
+.next-trip:before {
+  background: linear-gradient(transparent, #031c14bd);
+}
+.cinema[open] {
+  width: 94%;
+  max-width: 1360px;
+  background: #041411;
+}
+.cinema video {
+  display: block;
+  width: 100%;
+  max-height: 88dvh;
+}
+.cinema .close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  main > header .pill.white:hover {
+    background: #0b382c;
+  }
+  .next-trip:hover svg {
+    transform: translateX(6px);
+  }
+}
+@media (max-width: 900px) {
+  .guide-overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 32px;
+    padding: 32px 0;
+  }
+  .guide-overview > *:nth-child(3) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .guide-overview button {
+    justify-self: start;
+  }
+  .journey {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .route-intro {
+    position: static;
+  }
+  .journey h2 {
+    max-width: none;
+  }
+  .route-intro p {
+    max-width: 44ch;
+  }
+  .guide-heading h1 {
+    font-size: 13.5vw;
+  }
+  .cover[data-place='andaman'] h1 {
+    font-size: 7vw;
+  }
+  .cover .watch {
+    padding: 0 16px;
+    gap: 6px;
+  }
+}
+@media (max-width: 680px) {
+  .directory h1,
+  .missing h1 {
+    font-size: 14vw;
+  }
+  .cover {
+    min-height: max(530px, 70svh);
+    padding-bottom: 32px;
+  }
+  .guide-heading {
+    padding: 70px 0 28px;
+  }
+  .guide-heading h1 {
+    font-size: 18.5vw;
+  }
+  .cover[data-place='andaman'] h1 {
+    font-size: 15vw;
+  }
+  .cover .watch {
+    position: static;
+    align-self: start;
+  }
+  .guide-overview {
+    gap: 22px 15px;
+  }
+  .guide-overview > *:nth-child(3),
+  .guide-overview button {
+    grid-column: span 2;
+  }
+  .guide-overview button {
+    width: 100%;
+  }
+  .guide-overview span {
+    font-size: 14px;
+  }
+  .route li {
+    display: block;
+  }
+  .route h3 {
+    margin-top: 12px;
+    font-size: 28px;
+  }
+  .next-trip {
+    padding-bottom: 36px;
+    gap: 10px;
+  }
+  .next-trip strong {
+    font-size: 11vw;
+  }
+  .next-trip svg {
+    width: 34px;
+  }
+  .journey h2 {
+    font-size: 12vw;
+  }
+  footer.space.compact {
+    padding-top: 24px;
+  }
+}

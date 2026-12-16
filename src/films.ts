@@ -1,4 +1,4 @@
-import { trips } from './trips'
+import trips from './trips.json'
 import { $, all } from './dom'
 
 // Only the active film gets a video source. Posters keep each scene visible on slow connections.
@@ -86,9 +86,10 @@ function changeTrip(step: number, keyboard = false) {
       old.load()
     }
   }, 800)
+  $('#explore').setAttribute('href', '/destinations/' + trip.id + '/')
   $('.location span').textContent = trip.location
-  $('h1').textContent = trip.name
-  $('h1').dataset.id = trip.id
+  $('.place-name').textContent = trip.name
+  $('.place-name').dataset.id = trip.id
   $('.facts').innerHTML = trip.days + ' days <i></i> From $' + trip.price
   $('.count').textContent = String(index + 1).padStart(2, '0')
   progressBar.style.transform = 'scaleX(0)'
@@ -143,5 +144,3 @@ new IntersectionObserver(
   },
   { threshold: 0 },
 ).observe($('.hero'))
-
-export const currentTrip = () => index
