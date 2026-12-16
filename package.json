@@ -28,6 +28,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@types/node": "^26.6.12",
+    "lucide-static": "^1.93.0",
     "playwright": "^1.61.1",
     "sharp": "^0.35.6",
     "typescript": "^7.0.2",

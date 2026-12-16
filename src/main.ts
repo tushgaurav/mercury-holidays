@@ -1,4 +1,5 @@
 import { $, all } from './dom'
+if (document.querySelector('.finder')) import('./finder')
 let updatePlayback = () => {}
 if (document.querySelector('.hero')) {
   import('./films').then((films) => {
@@ -86,18 +87,19 @@ form.onsubmit = async (e) => {
   }
 }
 
-const watch = document.querySelector<HTMLElement>('[data-film]')
-if (watch) {
-  import('./guide')
+if (document.querySelector('.cover')) import('./guide')
+if (document.querySelector('.cover, .finder')) {
   const player = document.createElement('dialog')
   player.className = 'cinema'
-  player.setAttribute('aria-label', $('h1').textContent + ' travel film')
   player.innerHTML =
     '<button class="close round" aria-label="Close film" autofocus><svg><use href="#close"/></svg></button><video muted controls playsinline></video>'
   document.body.append(player)
   const film = player.querySelector('video')!
   film.muted = true
-  watch.onclick = () => {
+  document.addEventListener('click', (event) => {
+    const watch = (event.target as Element).closest<HTMLElement>('[data-film]')
+    if (!watch) return
+    player.setAttribute('aria-label', (watch.dataset.place || $('h1').textContent) + ' travel film')
     const path = matchMedia('(max-aspect-ratio: 3/4) and (max-width: 900px)').matches ? 'mobile/' : ''
     film.src = '/films/' + path + watch.dataset.film + '.mp4'
     watch.focus({ preventScroll: true })
@@ -105,7 +107,7 @@ if (watch) {
     film.play().catch(() => {
       /* Native controls remain available. */
     })
-  }
+  })
   player.onclick = (e) => {
     if (e.target === player || (e.target as Element).closest('.close')) player.close()
   }
@@ -134,20 +136,22 @@ if (month) {
 
 const share = document.querySelector<HTMLButtonElement>('.share')
 if (share) {
+  const original = $('.share span').textContent
   let timer: number
   share.onclick = async () => {
-    const url = location.origin + location.pathname
+    const url =
+      location.origin + location.pathname + (location.hash.startsWith('#picks=') ? location.hash : '')
     try {
       if (navigator.share) return await navigator.share({ url, title: document.title })
       await navigator.clipboard.writeText(url)
       $('.share span').textContent = 'Link copied'
       clearTimeout(timer)
       timer = window.setTimeout(() => {
-        $('.share span').textContent = 'Share itinerary'
+        $('.share span').textContent = original
       }, 2100)
     } catch (error) {
       if (error instanceof Error && error.name === 'AbortError') return
-      window.prompt('Copy this itinerary link', url)
+      window.prompt('Copy this link', url)
     }
   }
 }

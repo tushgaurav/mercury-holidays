@@ -128,6 +128,38 @@ try {
     }
     console.log('Checked', route.path)
   }
+  await p.goto('/holiday-finder/')
+  await p.waitForSelector('.quiz')
+  assert.ok(await p.isDisabled('.next-step'))
+  const answers = ['couple', 'beach', '1', '7', '800']
+  for (const [i, value] of answers.entries()) {
+    const choice = 'input[name="question-' + i + '"][value="' + value + '"]'
+    await p.check(choice)
+    await p.click('.next-step')
+    if (!i) {
+      await p.click('.previous-step')
+      assert.ok(await p.isChecked(choice))
+      await p.click('.next-step')
+    }
+  }
+  await audit('shortlist')
+  assert.equal(await p.locator('.match-card').count(), 3)
+  assert.equal(await p.locator('.match-card').first().getAttribute('data-id'), 'andaman')
+  assert.match(await p.locator('.tradeoff').last().textContent(), /Above your budget/)
+  await p.click('.share')
+  assert.equal(
+    await p.evaluate(() => window.copied),
+    base + '/holiday-finder/#picks=' + answers.join(','),
+  )
+  await p.reload()
+  await p.locator('.clip').first().click()
+  await p.waitForFunction(() => document.querySelector('.cinema video').currentTime > 0)
+  await p.keyboard.press('Escape')
+  await p.click('.edit')
+  assert.ok(await p.isChecked('input[value=couple]'))
+  for (let i = 0; i < 5; i++) await p.click('.next-step')
+  await p.click('.restart')
+  assert.equal(await p.locator('.quiz input:checked').count(), 0)
   await p.goto('/')
   await p.waitForSelector('[aria-label="Play films"]')
   assert.equal(await p.locator('.films [src]').count(), 0)

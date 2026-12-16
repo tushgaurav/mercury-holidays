@@ -1,3 +1,4 @@
+import { finder } from './finder.mjs'
 import { routeMap, photos } from './guide.mjs'
 import contact from '../src/contact.json' with { type: 'json' }
 import { escape, guidePath, metadata, siteOrigin } from './metadata.mjs'
@@ -145,7 +146,14 @@ export function pages() {
         <label>Travel month<select id="month"><option value="">Any month</option>${months.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select></label>
         <span role="status"></span>
       </div>
-      <div class="trips">${cards(true)}</div></section>`,
+      <div class="trips">${cards(true)}</div><!--finder-link--></section>`,
+    },
+    {
+      path: '/holiday-finder/',
+      title: 'Find my holiday in Asia',
+      description:
+        'Take our five-question holiday finder to compare routes in Asia by travel month, length, interests and budget. Get a shortlist of three trips.',
+      content: finder(),
     },
     ...trips.map((t) => ({
       path: guidePath(t),
@@ -204,6 +212,10 @@ export function render(shell, page, origin = siteOrigin()) {
       meta + (page.path === '/' ? `<link rel="preload" as="image" href="/films/${first.id}.jpg">` : ''),
     )
     .replace('<!--content-->', page.content.replace('<h1', '<h1 id="content" tabindex="-1"'))
+    .replace(
+      '<!--finder-link-->',
+      `<div class="find-link"><h3>Not sure where to go?</h3><a class="pill green" href="/holiday-finder/">Find my holiday ${arrow}</a></div>`,
+    )
     .replace('<!--footer-photo-->', photo('fuji', '100vw'))
     .replace(
       '<!--header-->',

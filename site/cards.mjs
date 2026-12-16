@@ -29,6 +29,7 @@ const covers = {
   home: ['films/vietnam', 'You pack, we plan.', 'Private holidays across Asia'],
   about: ['images/japan', 'About us', 'The people behind your holiday'],
   destinations: ['films/bali', 'Destinations', 'Six routes across Asia'],
+  'holiday-finder': ['images/vietnam', 'Find my holiday', 'Five questions. Three trips across Asia.'],
   contact: ['images/bali', 'Contact us', 'Talk to a travel planner'],
   faq: ['films/kashmir', 'Trip planning FAQs', 'From your first enquiry to the journey home'],
   privacy: ['images/fuji', 'Privacy policy', 'How we handle your enquiry'],
