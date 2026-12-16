@@ -22,7 +22,7 @@ const privacy = [
   ],
   [
     'Your choices',
-    'To ask what we have on file, correct it, request deletion or stop follow-up, write to <a href="mailto:info@mercuryholidays.com">info@mercuryholidays.com</a>. Include the approximate date and destination so we can locate your request. We may ask you to verify your identity before sharing or changing details.',
+    'To ask what we have on file, correct it, request deletion or stop follow-up, write to <a href="mailto:{{contact.infoEmail}}">{{contact.infoEmail}}</a>. Include the approximate date and destination so we can locate your request. We may ask you to verify your identity before sharing or changing details.',
   ],
 ]
 const terms = [
@@ -48,7 +48,7 @@ const terms = [
   ],
   [
     'Questions',
-    'For help with a quote, email <a href="mailto:plan@mercuryholidays.com">plan@mercuryholidays.com</a>. Our <a href="/privacy/">privacy policy</a> explains how we handle your enquiry.',
+    'For help with a quote, email <a href="mailto:{{contact.planningEmail}}">{{contact.planningEmail}}</a>. Our <a href="/privacy/">privacy policy</a> explains how we handle your enquiry.',
   ],
 ]
 function article(title, intro, sections) {

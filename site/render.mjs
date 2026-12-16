@@ -1,8 +1,16 @@
+import contact from '../src/contact.json' with { type: 'json' }
 import { escape, guidePath, metadata, siteOrigin } from './metadata.mjs'
 import editorial from '../src/editorial.json' with { type: 'json' }
 import { information } from './information.mjs'
 import { readFileSync } from 'node:fs'
 import trips from '../src/trips.json' with { type: 'json' }
+
+const details = {
+  ...contact,
+  tel: contact.phone.replaceAll(' ', ''),
+  secondTel: contact.secondPhone.replaceAll(' ', ''),
+  whatsapp: contact.phone.replace(/\D/g, ''),
+}
 
 function template(file) {
   return readFileSync(new URL(file, import.meta.url), 'utf8')
@@ -196,6 +204,7 @@ export function render(shell, page, origin = siteOrigin()) {
         .map((t) => `<option ${t === page.trip ? 'selected' : ''}>${escape(t.name)}</option>`)
         .join(''),
     )
+    .replaceAll(/{{contact\.(\w+)}}/g, (_, key) => escape(details[key]))
   if (page.path !== '/')
     html = html
       .replace(/<!--footer-start-->[\s\S]*?<!--footer-end-->/, '')

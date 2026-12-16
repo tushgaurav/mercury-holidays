@@ -1,3 +1,4 @@
+import contact from '../src/contact.json' with { type: 'json' }
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
@@ -40,6 +41,10 @@ test('internal links, anchors and templates resolve without JavaScript', () => {
       html,
       /<!--(?:meta|content|questions|cards|header|options|first-\w+|temple|footer-photo|total)-->|{{first-id}}/,
     )
+    assert.doesNotMatch(html, /{{contact\./)
+    assert.ok(html.includes('href="mailto:' + contact.planningEmail + '"'))
+    assert.ok(html.includes('href="tel:' + contact.phone.replaceAll(' ', '') + '"'))
+    assert.ok(html.includes('href="https://wa.me/' + contact.phone.replace(/\D/g, '') + '"'))
     for (const [, link] of html.matchAll(/<a\s[^>]*?href="([/#][^"]*)"/g)) {
       if (link.startsWith('#')) assert.ok(html.includes('id="' + link.slice(1) + '"'), link)
       else

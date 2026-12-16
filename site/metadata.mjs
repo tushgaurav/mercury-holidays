@@ -1,3 +1,4 @@
+import contact from '../src/contact.json' with { type: 'json' }
 import trips from '../src/trips.json' with { type: 'json' }
 
 export const escape = (s) =>
@@ -48,7 +49,7 @@ function schema(page, origin, photo) {
     url: origin + '/',
     logo: origin + '/social/logo.png',
     slogan: 'You pack, we plan.',
-    email: 'plan@mercuryholidays.com',
+    email: contact.planningEmail,
   }
   const site = {
     '@type': 'WebSite',

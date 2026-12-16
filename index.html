@@ -36,18 +36,19 @@
         <h2 class="sr-only">Contact Mercury Holidays</h2>
         <div>
           <h3>Talk to a planner</h3>
-          <a href="tel:+919876543210">+91 98765 43210</a><a href="tel:+919123456789">+91 91234 56789</a>
+          <a href="tel:{{contact.tel}}">{{contact.phone}}</a
+          ><a href="tel:{{contact.secondTel}}">{{contact.secondPhone}}</a>
         </div>
         <div>
           <h3>Write to us</h3>
-          <a href="mailto:plan@mercuryholidays.com">plan@mercuryholidays.com</a
-          ><a href="mailto:info@mercuryholidays.com">info@mercuryholidays.com</a>
+          <a href="mailto:{{contact.planningEmail}}">{{contact.planningEmail}}</a
+          ><a href="mailto:{{contact.infoEmail}}">{{contact.infoEmail}}</a>
         </div>
         <div>
           <h3>Office hours</h3>
-          <span>Monday to Saturday</span><span>9:30 am – 7:30 pm IST</span>
+          <span>{{contact.officeDays}}</span><span>{{contact.officeHours}}</span>
         </div>
-        <a class="messenger" href="https://wa.me/919876543210" target="_blank" rel="noopener"
+        <a class="messenger" href="https://wa.me/{{contact.whatsapp}}" target="_blank" rel="noopener"
           >Chat on WhatsApp <svg><use href="#diagonal" /></svg
         ></a>
       </div>
@@ -121,7 +122,7 @@
             </label>
             <p role="alert" hidden>
               We couldn’t save your request. Please try again or
-              <a href="mailto:plan@mercuryholidays.com">email us</a>.
+              <a href="mailto:{{contact.planningEmail}}">email us</a>.
             </p>
             <button type="submit" class="pill green">
               Request a quote <svg><use href="#diagonal" /></svg>
