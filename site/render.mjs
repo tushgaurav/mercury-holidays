@@ -1,3 +1,4 @@
+import { routeMap, photos } from './guide.mjs'
 import contact from '../src/contact.json' with { type: 'json' }
 import { escape, guidePath, metadata, siteOrigin } from './metadata.mjs'
 import editorial from '../src/editorial.json' with { type: 'json' }
@@ -76,7 +77,8 @@ function guide(t) {
     </div>
     <section class="journey space">
       <div class="route-intro"><h2>Suggested itinerary</h2><p>${escape(guide.lead)}</p>
-      <button class="share text-link" aria-live="polite"><svg viewBox="0 0 24 24"><path d="M8 9H5v12h14V9h-3M12 15V2m-5 5 5-5 5 5"/></svg><span>Share itinerary</span></button>
+      <div class="route-actions"><button class="share text-link" aria-live="polite"><svg viewBox="0 0 24 24"><path d="M8 9H5v12h14V9h-3M12 15V2m-5 5 5-5 5 5"/></svg><span>Share itinerary</span></button></div>
+      ${routeMap(t, guide.days)}
       </div>
       <ol class="route">${t.route
         .map(
@@ -86,6 +88,7 @@ function guide(t) {
         .join('')}
       </ol>
     </section>
+    ${photos(t)}
     <section class="tips space">
       <div><img loading="lazy" src="/optimized/${t.id}-scene.webp" alt=""><h2>When to go</h2><p>${escape(guide.season)}</p></div>
       <div><h2>Travel notes</h2>
@@ -203,6 +206,10 @@ export function render(shell, page, origin = siteOrigin()) {
       trips
         .map((t) => `<option ${t === page.trip ? 'selected' : ''}>${escape(t.name)}</option>`)
         .join(''),
+    )
+    .replace(
+      '<!--chat-->',
+      `<a class="chat" href="https://wa.me/${details.whatsapp}?text=${encodeURIComponent('Hello Mercury Holidays, I’d like to plan a holiday' + (page.trip ? ' in ' + page.trip.name : '') + '. Could we discuss the options?')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><img src="/whatsapp.svg" width="26" height="26" alt=""><span>Chat on WhatsApp</span></a>`,
     )
     .replaceAll(/{{contact\.(\w+)}}/g, (_, key) => escape(details[key]))
   if (page.path !== '/')

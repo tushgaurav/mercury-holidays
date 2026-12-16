@@ -91,6 +91,21 @@ try {
       await p.click('.guide-overview button')
       assert.equal(await p.inputValue('form select'), route.trip.name)
       await p.keyboard.press('Escape')
+      const whatsapp = new URL(await p.getAttribute('.chat', 'href'))
+      assert.ok(whatsapp.searchParams.get('text').includes(route.trip.name))
+      await p.click('.stop:nth-of-type(3)')
+      assert.equal(await p.textContent('.map-caption strong'), route.trip.route[2][0])
+      await p.click('[aria-label="Next stop"]')
+      assert.equal(await p.textContent('.map-caption strong'), route.trip.route[3][0])
+      await p.click('[data-photo="0"]')
+      if (route.trip.id === 'japan') await audit('gallery')
+      for (let i = 1; i <= 5; i++) {
+        await p.locator('.full-photo').evaluate((img) => img.decode())
+        assert.equal(await p.textContent('.light-head span'), i + ' / 5')
+        await p.keyboard.press('ArrowRight')
+      }
+      await p.click('.light-head .close')
+      await p.waitForSelector('[data-photo="0"]:focus')
       await p.click('.share')
       assert.equal(await p.evaluate(() => window.copied), base + route.path)
     }

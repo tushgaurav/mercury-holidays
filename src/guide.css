@@ -1,0 +1,327 @@
+.chat {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  right: clamp(16px, 2vw, 40px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 52px;
+  width: 52px;
+  border-radius: 42px;
+  background: #105b44;
+  color: white;
+  box-shadow: 0 3px 20px #0b332731;
+  border: 1px solid #ffffff70;
+  transition:
+    opacity 0.18s ease,
+    transform 0.2s var(--out),
+    visibility 0.18s;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+}
+.chat.visible:not(.covered) {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.chat img {
+  filter: invert(1);
+}
+.chat span {
+  position: absolute;
+  right: calc(100% + 9px);
+  background: var(--ink);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 14px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+.chat:focus-visible span {
+  opacity: 1;
+}
+body:has(header.open) .chat,
+.chat.covered {
+  visibility: hidden;
+}
+.map-wrap {
+  margin-top: 32px;
+  max-width: 720px;
+}
+.map {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #dbe3d2;
+}
+.map img {
+  width: 100%;
+  height: auto;
+}
+.map > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--pine);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+.map > svg * {
+  vector-effect: non-scaling-stroke;
+}
+.map circle {
+  fill: var(--pine);
+  stroke: white;
+  stroke-width: 1px;
+}
+.map small {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: 10px;
+  line-height: 1.4;
+  padding: 3px 6px;
+  border-radius: 6px 0 0;
+  background: #ffffffdf;
+}
+.map small a:hover,
+.credit a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.stop {
+  position: absolute;
+  translate: -50% -50%;
+  width: clamp(32px, 2.8vw, 44px);
+  aspect-ratio: 1;
+  background: white;
+  color: var(--pine);
+  border: 2px solid white;
+  box-shadow: 0 2px 8px #10392e3b;
+  font-size: 16px;
+  font-weight: 650;
+  border-radius: 50%;
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    transform 0.18s var(--out);
+}
+.stop[aria-pressed='true'] {
+  color: white;
+  background: var(--pine);
+  transform: scale(1.12);
+}
+.map-caption,
+.light-head,
+.light-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.map-caption {
+  padding-top: 16px;
+}
+.map-caption div {
+  margin-right: auto;
+}
+.map-caption span,
+.map-caption strong {
+  display: block;
+}
+.map-caption span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.map-caption strong {
+  font-size: clamp(18px, 1.5vw, 28px);
+  letter-spacing: -0.03em;
+  font-weight: 550;
+  line-height: 1.25;
+}
+.map-caption .round {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-color: var(--line);
+}
+.map-caption button:first-of-type svg,
+.light-foot button:first-of-type svg {
+  rotate: 180deg;
+}
+.journey .route li > span:before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--line);
+  margin: 0 8px 2px 0;
+}
+.journey li.highlight > span:before {
+  background: var(--pine);
+}
+.journey li.highlight > span {
+  color: var(--pine);
+  font-weight: 650;
+}
+.journey.space {
+  padding-bottom: clamp(40px, 5vw, 110px);
+}
+.gallery {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr;
+  gap: clamp(8px, 1.2vw, 24px);
+  padding: 0 var(--edge) clamp(70px, 8vw, 144px);
+}
+.gallery [data-photo] {
+  width: 100%;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  height: clamp(250px, 29vw, 740px);
+  background: #dfebe3;
+}
+.gallery [data-photo] img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--out);
+}
+.gallery [data-photo] span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  border-radius: 100px;
+  padding: 10px 16px;
+  background: var(--paper);
+  font-weight: 550;
+  font-size: 14px;
+}
+.gallery .lightbox {
+  padding: 0 26px;
+  border: 0;
+  max-width: 100%;
+  max-height: 100dvh;
+  width: 100%;
+  height: 100dvh;
+  color: white;
+  background: #07140f;
+  border-radius: 0;
+}
+.gallery .lightbox[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.light-head,
+.light-foot {
+  justify-content: space-between;
+  padding: 16px 0;
+}
+.light-head {
+  padding-top: calc(16px + env(safe-area-inset-top));
+  font-variant-numeric: tabular-nums;
+}
+.light-foot {
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+.lightbox .round {
+  border-color: #ffffff85;
+  flex: none;
+  background: transparent;
+  position: static;
+  margin: 0;
+}
+.lightbox .credit strong {
+  font-size: clamp(17px, 1.5vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.lightbox .credit small {
+  display: block;
+  margin-top: 6px;
+  color: #d1dbd5;
+}
+.full-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  touch-action: pan-y pinch-zoom;
+}
+@media (hover: hover) and (pointer: fine) {
+  .chat:hover span {
+    opacity: 1;
+  }
+  .gallery [data-photo]:hover img {
+    transform: scale(1.04);
+  }
+  .map-caption button:hover,
+  .stop:hover {
+    background: var(--pine);
+    color: white;
+  }
+  .lightbox .round:hover {
+    background: #ffffff30;
+  }
+}
+@media (max-width: 1100px) {
+  .journey .route li {
+    grid-template-columns: 24% 1fr;
+    gap: 2%;
+  }
+}
+@media (max-width: 680px) {
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gallery > div:first-child {
+    grid-column: 1/-1;
+  }
+  .gallery [data-photo] {
+    height: 40vw;
+    border-radius: 10px;
+  }
+  .gallery > div:first-child button {
+    height: 58vw;
+  }
+  .gallery [data-photo] span {
+    right: 8px;
+    bottom: 8px;
+    gap: 4px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .gallery .lightbox {
+    padding: 0 12px;
+  }
+  .lightbox .round {
+    height: 42px;
+    width: 42px;
+  }
+  .lightbox .credit small {
+    font-size: 12px;
+  }
+  .map-caption .round {
+    width: 38px;
+    height: 38px;
+  }
+  .chat {
+    height: 46px;
+    width: 46px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+}

@@ -5,7 +5,7 @@ if (document.querySelector('.hero')) {
     updatePlayback = films.updatePlayback
   })
 }
-const dialog = $('dialog') as HTMLDialogElement
+const dialog = $('#quote') as HTMLDialogElement
 const form = $('form') as HTMLFormElement
 
 const diagonal = '<svg aria-hidden="true"><use href="#diagonal"/></svg>'
@@ -47,10 +47,10 @@ const openPanel = (selector: string) => {
   $(selector + ' h2').id = 'panel-title'
   if (!dialog.open) dialog.showModal()
   dialog.scrollTop = 0
-  $('.close').focus({ preventScroll: true })
+  $('#quote .close').focus({ preventScroll: true })
   updatePlayback()
 }
-$('.close').onclick = $('[data-close]').onclick = () => dialog.close()
+$('#quote .close').onclick = $('[data-close]').onclick = () => dialog.close()
 dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close()
 }
@@ -88,6 +88,7 @@ form.onsubmit = async (e) => {
 
 const watch = document.querySelector<HTMLElement>('[data-film]')
 if (watch) {
+  import('./guide')
   const player = document.createElement('dialog')
   player.className = 'cinema'
   player.setAttribute('aria-label', $('h1').textContent + ' travel film')
@@ -149,4 +150,41 @@ if (share) {
       window.prompt('Copy this itinerary link', url)
     }
   }
+}
+
+// Leave the cinematic opening and footer controls unobstructed.
+const hiddenBy = new Set<Element>()
+const chat = $('.chat')
+const chatVisibility = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) hiddenBy.add(entry.target)
+    else hiddenBy.delete(entry.target)
+  }
+  chat.classList.toggle('visible', hiddenBy.size === 0)
+})
+all('.hero, .contact-info, .reach, .footer-links, .next-trip').forEach((el) =>
+  chatVisibility.observe(el),
+)
+
+// Only display chat in empty space near the lower right corner.
+const protectedControls = all(
+  '.watch, .guide-overview button, .map-caption, .gallery [data-photo], .filter, .estimate, .finder, .route-actions',
+)
+let pending = false
+function positionChat() {
+  if (pending) return
+  pending = true
+  requestAnimationFrame(() => {
+    pending = false
+    const covered = Array.from(protectedControls).some((el) => {
+      const rect = el.getBoundingClientRect()
+      return rect.right > innerWidth - 105 && rect.bottom > innerHeight - 96 && rect.top < innerHeight
+    })
+    chat.classList.toggle('covered', covered)
+  })
+}
+if (protectedControls.length) {
+  window.addEventListener('scroll', positionChat, { passive: true })
+  window.addEventListener('resize', positionChat)
+  positionChat()
 }

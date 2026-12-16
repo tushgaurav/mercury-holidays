@@ -26,3 +26,9 @@ The films are silent H.264 excerpts with matching poster frames and separate por
 ## Travel notes
 
 Reference material for checking the suggested days and seasonal guidance includes [Vietnam Tourism on weather by region](https://vietnam.travel/things-to-do/weather-and-climate-vietnam/), [JNTO on luggage storage](https://www.japan.travel/en/plan/getting-around/luggage-storage/), [Indonesia Travel on seasons](https://www.indonesia.travel/in/en/general-information/weather-climate-seasons), [Gulmarg visitor information](https://divcomkashmir.jk.gov.in/tourist-place/gulmarg/), [Andaman and Nicobar shipping services](https://dss.andaman.gov.in/) and [Visit Singapore’s travel information](https://www.visitsingapore.com/travel-tips/essential-travel-information/).
+
+## Galleries and maps
+
+[Gallery credits](src/gallery.json) list each photograph, author, original Wikimedia Commons page and licence. Each is resized and converted to WebP. The corresponding source licence applies to the converted versions. The full-screen viewer links to the originals and licences. The remaining two images per gallery are the destination photograph and film still described above.
+
+The six map backgrounds are custom renders of [OpenFreeMap](https://openfreemap.org/) vector tiles using [OpenMapTiles](https://openmaptiles.org/) and [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Lines join representative stops in order and do not give directions. The [WhatsApp icon](https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/whatsapp.svg) comes from Simple Icons.
