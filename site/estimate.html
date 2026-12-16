@@ -1,0 +1,84 @@
+<section class="estimate space" id="estimate" hidden>
+  <div>
+    <h2>Estimate your trip</h2>
+    <p>
+      For this estimate, we count the starting price of US${{price}} once per traveller. Add your own
+      allowances for flights and daily spending if needed.
+    </p>
+    <div class="amounts">
+      <label
+        >Travellers<input
+          class="people"
+          type="number"
+          inputmode="numeric"
+          min="1"
+          max="100"
+          step="1"
+          required
+          value="2"
+      /></label>
+      <label
+        >Days<input
+          class="duration"
+          type="number"
+          inputmode="numeric"
+          min="{{min}}"
+          max="{{max}}"
+          step="1"
+          required
+          value="{{days}}"
+      /></label>
+      <label
+        >Flights per person (US$)<input
+          class="air"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          max="100000"
+          step="0.01"
+          placeholder="0"
+      /></label>
+      <label
+        >Daily spend per person (US$)<input
+          class="daily"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          max="100000"
+          step="0.01"
+          placeholder="0"
+      /></label>
+    </div>
+    <p class="hint">
+      Trip length only changes the daily allowance. Your planner will confirm hotel costs, taxes and
+      inclusions.
+    </p>
+  </div>
+  <div class="bill" aria-live="polite" aria-atomic="true">
+    <span>Estimated group budget</span>
+    <strong class="amount"></strong>
+    <dl>
+      <div>
+        <dt>Starting price × <span class="group"></span></dt>
+        <dd></dd>
+      </div>
+      <div>
+        <dt>Flights</dt>
+        <dd></dd>
+      </div>
+      <div>
+        <dt>Daily spending</dt>
+        <dd></dd>
+      </div>
+      <div>
+        <dt>Per traveller</dt>
+        <dd></dd>
+      </div>
+    </dl>
+    <p class="estimate-error" role="alert" hidden></p>
+    <button class="pill white" data-plan>
+      Request a quote <svg><use href="#diagonal" /></svg>
+    </button>
+    <small>This is a planning estimate. Your final quote may vary.</small>
+  </div>
+</section>

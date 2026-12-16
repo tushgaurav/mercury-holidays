@@ -1,3 +1,4 @@
+import './estimate'
 import { $, all } from './dom'
 
 const stops = all('.map .stop')

@@ -53,6 +53,12 @@ const cards = (directory = false) =>
 const plan = (label) => `<button class="pill green" data-plan>${label} ${arrow}</button>`
 function guide(t) {
   const guide = editorial.guides[t.id]
+  const [min, max] = t.days.split('–')
+  const estimate = template('estimate.html')
+    .replace('{{min}}', min)
+    .replace('{{max}}', max)
+    .replace('{{days}}', guide.days.at(-1).match(/\d+$/)[0])
+    .replace('{{price}}', t.price)
   const next = trips[(trips.indexOf(t) + 1) % trips.length]
   return `
     <div class="cover" data-place="${t.id}">
@@ -71,7 +77,7 @@ function guide(t) {
     </div>
     <div class="guide-overview">
       <div><span>Trip length</span><strong>${t.days} days</strong></div>
-      <div><span>Starting price</span><strong>US$${t.price}</strong></div>
+      <div><span>Starting price</span><strong class="starting-price" data-price="${t.price.replaceAll(',', '')}">US$${t.price}</strong><a class="estimate-link" hidden href="#estimate">Estimate cost</a></div>
       <div><span>Best time to go</span><strong>${t.season}</strong></div>
       ${plan('Get a quote')}
     </div>
@@ -97,6 +103,7 @@ function guide(t) {
         ${plan('Plan my trip')}
       </div>
     </section>
+    ${estimate}
     <a href="${guidePath(next)}" class="next-trip">
       ${photo(next.id, '(max-width: 480px) 480px, 100vw')}
       <div><span>Next destination</span><strong>${escape(next.name)}</strong></div>
