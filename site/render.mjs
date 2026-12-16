@@ -12,17 +12,29 @@ const emblem = template('../public/mercury.svg')
   .replace('<svg ', '<svg aria-hidden="true" ')
 const header = template('header.html')
 const questions = template('questions.html')
-const home = template('home.html').replace('<!--questions-->', questions)
+const first = trips[0]
+const home = template('home.html')
+  .replace('<!--questions-->', questions)
+  .replaceAll('{{first-id}}', first.id)
+  .replace('<!--first-place-->', escape(first.name))
+  .replace('<!--first-location-->', escape(first.location))
+  .replace('<!--first-facts-->', first.days + ' days <i></i> From $' + first.price)
+  .replace('<!--total-->', String(trips.length).padStart(2, '0'))
 const months = Array.from({ length: 12 }, (_, i) =>
   new Date(2026, i, 1).toLocaleString('en-GB', { month: 'long' }),
 )
 const arrow = '<svg aria-hidden="true"><use href="#diagonal"/></svg>'
+function photo(id, sizes, alt = '', priority = false) {
+  const widths = id === 'fuji' ? [800, 1200, 2000] : [480, 800, 1200]
+  const srcset = widths.map((width) => `/optimized/${id}-${width}.webp ${width}w`).join(', ')
+  return `<img src="/images/${id}.jpg" srcset="${srcset}" sizes="${sizes}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${escape(alt)}">`
+}
 const cards = (directory = false) =>
   trips
     .map(
       (t) => `
   <a class="trip" data-months="${t.months.join(',')}" href="${guidePath(t)}">
-    <div class="photo"><img src="/images/${t.id}.jpg" loading="lazy" alt=""></div>
+    <div class="photo">${photo(t.id, '(max-width: 680px) 90vw, (max-width: 1000px) 46vw, 31vw')}</div>
     <div class="trip-name">${directory ? '<h2>' : '<h3>'}${escape(t.name)}${directory ? '</h2>' : '</h3>'}${arrow}</div>
     <span class="facts">${t.days} days <i></i> From $${t.price}</span>
     ${directory ? `<span class="when">${t.season}</span>` : ''}
@@ -35,7 +47,10 @@ function guide(t) {
   const next = trips[(trips.indexOf(t) + 1) % trips.length]
   return `
     <div class="cover" data-place="${t.id}">
-      <img src="/images/${t.id}.jpg" alt="" fetchpriority="high">
+      <picture>
+        <source media="(max-aspect-ratio: 3/5) and (max-width: 680px)" srcset="/optimized/${t.id}-portrait.webp">
+        ${photo(t.id, '100vw', '', true)}
+      </picture>
       <!--header-->
       <div class="guide-heading">
         <a class="back" href="/destinations/"><svg><use href="#arrow"/></svg>All destinations</a>
@@ -64,14 +79,14 @@ function guide(t) {
       </ol>
     </section>
     <section class="tips space">
-      <div><img loading="lazy" src="/films/${t.id}.jpg" alt=""><h2>When to go</h2><p>${escape(guide.season)}</p></div>
+      <div><img loading="lazy" src="/optimized/${t.id}-scene.webp" alt=""><h2>When to go</h2><p>${escape(guide.season)}</p></div>
       <div><h2>Travel notes</h2>
         ${guide.tips.map(([q, a]) => `<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('')}
         ${plan('Plan my trip')}
       </div>
     </section>
     <a href="${guidePath(next)}" class="next-trip">
-      <img src="/images/${next.id}.jpg" loading="lazy" alt="">
+      ${photo(next.id, '(max-width: 480px) 480px, 100vw')}
       <div><span>Next destination</span><strong>${escape(next.name)}</strong></div>
       <svg><use href="#arrow"/></svg>
     </a>`
@@ -83,7 +98,7 @@ function about({ lead, paragraphs, principles }) {
     <div class="story"><div><p class="lead">${escape(lead)}</p>
       ${paragraphs.map((p) => `<p>${escape(p)}</p>`).join('')}
       ${plan('Talk to a planner')}</div>
-      <img src="/images/japan.jpg" alt="Two travellers exploring Kyoto’s streets at dusk"></div>
+      ${photo('japan', '(max-width: 1000px) 90vw, 46vw', 'Two travellers exploring Kyoto’s streets at dusk', true)}</div>
     </section>
     <section class="promise space"><h2>You pack, we plan.</h2>
     <ol class="steps">${principles.map(([h, p]) => `<li><h3>${escape(h)}</h3><p>${escape(p)}</p></li>`).join('')}</ol>
@@ -132,7 +147,15 @@ export function pages() {
       title: 'Contact our travel planners',
       description:
         'Reach Mercury Holidays by phone, WhatsApp or email. Share a trip idea, ask for a personalised quote or contact your planner while travelling.',
-      content: template('contact.html'),
+      content: template('contact.html').replace(
+        '<!--temple-->',
+        photo(
+          'bali',
+          '(max-width: 1000px) 90vw, 46vw',
+          'A lakeside temple in Bali reflected in the water',
+          true,
+        ),
+      ),
     },
     {
       path: '/faq/',
@@ -159,9 +182,10 @@ export function render(shell, page, origin = siteOrigin()) {
   let html = shell
     .replace(
       '<!--meta-->',
-      meta + (page.path === '/' ? '<link rel="preload" as="image" href="/films/vietnam.jpg">' : ''),
+      meta + (page.path === '/' ? `<link rel="preload" as="image" href="/films/${first.id}.jpg">` : ''),
     )
-    .replace('<!--content-->', page.content)
+    .replace('<!--content-->', page.content.replace('<h1', '<h1 id="content" tabindex="-1"'))
+    .replace('<!--footer-photo-->', photo('fuji', '100vw'))
     .replace(
       '<!--header-->',
       header.replace('href="' + page.path + '"', 'aria-current="page" href="' + page.path + '"'),

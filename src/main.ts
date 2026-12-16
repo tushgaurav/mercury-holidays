@@ -54,7 +54,7 @@ $('.close').onclick = $('[data-close]').onclick = () => dialog.close()
 dialog.onclick = (e) => {
   if (e.target === dialog) dialog.close()
 }
-dialog.onclose = updatePlayback
+dialog.onclose = () => updatePlayback()
 
 all('[data-plan]').forEach((el) => (el.onclick = () => openPanel('#planning')))
 form.onsubmit = async (e) => {

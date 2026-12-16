@@ -1,19 +1,19 @@
 <section class="hero" id="home" aria-label="Featured holidays" aria-roledescription="carousel">
   <div class="films" aria-hidden="true">
-    <video muted playsinline preload="none" poster="/films/vietnam.jpg" class="current"></video>
+    <video muted playsinline preload="none" poster="/films/{{first-id}}.jpg" class="current"></video>
   </div>
   <!--header-->
   <div class="feature" aria-live="off" aria-atomic="true">
     <div class="caption">
       <span class="location"
-        ><svg><use href="#pin" /></svg><span>Hạ Long Bay</span></span
+        ><svg><use href="#pin" /></svg><span><!--first-location--></span></span
       >
       <h1 class="sr-only">Mercury Holidays – Tailor-made holidays in Asia</h1>
-      <span class="place-name">Vietnam</span>
+      <span class="place-name"><!--first-place--></span>
     </div>
     <div class="summary">
-      <span class="facts">7–10 days <i></i> From $850</span>
-      <a class="pill outline" href="/destinations/vietnam/" id="explore">
+      <span class="facts"><!--first-facts--></span>
+      <a class="pill outline" href="/destinations/{{first-id}}/" id="explore">
         View itinerary <svg><use href="#diagonal" /></svg>
       </a>
     </div>
@@ -28,7 +28,7 @@
       </button>
       <span class="count">01</span>
       <div class="progress"><span></span></div>
-      <span class="total">06</span>
+      <span class="total"><!--total--></span>
       <button aria-label="Previous destination" class="round prev">
         <svg><use href="#arrow" /></svg>
       </button>

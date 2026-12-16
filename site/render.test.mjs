@@ -36,7 +36,10 @@ test('unique metadata, structured data, social images and crawlable HTML for eve
 test('internal links, anchors and templates resolve without JavaScript', () => {
   for (const page of routes) {
     const html = render(shell, page, origin)
-    assert.doesNotMatch(html, /<!--(?:meta|content|questions|cards|header|options)-->/)
+    assert.doesNotMatch(
+      html,
+      /<!--(?:meta|content|questions|cards|header|options|first-\w+|temple|footer-photo|total)-->|{{first-id}}/,
+    )
     for (const [, link] of html.matchAll(/<a\s[^>]*?href="([/#][^"]*)"/g)) {
       if (link.startsWith('#')) assert.ok(html.includes('id="' + link.slice(1) + '"'), link)
       else

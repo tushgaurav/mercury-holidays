@@ -1,3 +1,4 @@
+import compression from 'compression'
 import { localOrigin, requestOrigin, crawlFiles } from './site/metadata.mjs'
 import { readFile } from 'node:fs/promises'
 import express from 'express'
@@ -16,6 +17,7 @@ const host = process.argv.includes('--host')
   : process.env.HOST || '127.0.0.1'
 
 app.disable('x-powered-by')
+if (!dev) app.use(compression())
 app.post('/', express.urlencoded({ extended: false, limit: '20kb', parameterLimit: 12 }), (req, res) => {
   if (req.headers['sec-fetch-site'] === 'cross-site') return res.sendStatus(403)
   try {
@@ -68,7 +70,9 @@ if (dev) {
   })
   app.get('/404.html', (_req, res) => res.status(404).sendFile('404.html', { root: 'dist' }))
   app.use('/assets', express.static('dist/assets', { maxAge: '1y', immutable: true }))
-  app.use(express.static('dist', { index: false, maxAge: '1h' }))
+  app.use(express.static('dist', { index: false, maxAge: '7d' }))
   app.use((_req, res) => res.status(404).sendFile('404.html', { root: 'dist' }))
 }
-server.listen(port, host, () => console.log('Mercury Holidays at http://' + host + ':' + port))
+server.listen(port, host, () =>
+  console.log('Mercury Holidays at http://' + host + ':' + server.address().port),
+)

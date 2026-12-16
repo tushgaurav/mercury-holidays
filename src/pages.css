@@ -52,11 +52,14 @@ footer.space.compact {
   color: white;
   padding-inline: var(--edge);
 }
+.cover picture {
+  display: contents;
+}
 .cover {
   flex-direction: column;
   min-height: clamp(490px, 72svh, 980px);
 }
-.cover > img,
+.cover picture img,
 .next-trip > img,
 .cover:before,
 .next-trip:before {
@@ -73,10 +76,10 @@ footer.space.compact {
   background: linear-gradient(#021911ad, transparent 38%, #051711ab);
   z-index: -1;
 }
-.cover[data-place='japan'] > img {
+.cover[data-place='japan'] picture img {
   object-position: center 60%;
 }
-.cover[data-place='bali'] > img {
+.cover[data-place='bali'] picture img {
   object-position: center 45%;
 }
 .guide-heading {
