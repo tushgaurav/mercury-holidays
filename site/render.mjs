@@ -1,3 +1,4 @@
+import { escape, guidePath, metadata, siteOrigin } from './metadata.mjs'
 import editorial from '../src/editorial.json' with { type: 'json' }
 import { information } from './information.mjs'
 import { readFileSync } from 'node:fs'
@@ -16,9 +17,6 @@ const months = Array.from({ length: 12 }, (_, i) =>
   new Date(2026, i, 1).toLocaleString('en-GB', { month: 'long' }),
 )
 const arrow = '<svg aria-hidden="true"><use href="#diagonal"/></svg>'
-export const escape = (s) =>
-  s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-export const guidePath = (t) => '/destinations/' + t.id + '/'
 const cards = (directory = false) =>
   trips
     .map(
@@ -126,7 +124,7 @@ export function pages() {
       path: '/about/',
       title: 'About us',
       description:
-        'Meet the approach behind Mercury Holidays. Our planners design private trips across Asia around your interests, dates and pace, with help while you travel.',
+        'See how Mercury Holidays plans private trips in Asia, from choosing the route and comparing hotels to finding help while you travel.',
       content: about(editorial.about),
     },
     {
@@ -156,9 +154,8 @@ export function pages() {
   ]
 }
 
-export function render(shell, page) {
-  const meta = `<title>${escape(page.title)} | Mercury Holidays</title>
-    <meta name="description" content="${escape(page.description)}">`
+export function render(shell, page, origin = siteOrigin()) {
+  const meta = metadata(page, origin)
   let html = shell
     .replace(
       '<!--meta-->',

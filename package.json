@@ -12,7 +12,8 @@
     "start": "node server.mjs",
     "preview": "node server.mjs",
     "enquiries": "node enquiries.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "cards": "node site/cards.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
@@ -20,7 +21,9 @@
     "express": "^5.3.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@types/node": "^26.6.12",
+    "playwright": "^1.61.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.4"
   }
