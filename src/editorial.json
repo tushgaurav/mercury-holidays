@@ -1,0 +1,145 @@
+{
+  "about": {
+    "lead": "We plan private holidays across Asia, one conversation at a time.",
+    "paragraphs": [
+      "Mercury Holidays is a small team planning private holidays in Vietnam, Japan, Bali, Kashmir, Singapore and the Andaman Islands. Tell us where you’d like to go and what you want more time for, perhaps a slow morning on Dal Lake or an extra night in Kyoto. We take care of the route, stays and transfers.",
+      "Every trip begins as a suggested route you can change. Your planner sends a day-by-day itinerary with a quote, then adjusts the hotels, pace and activities until it suits you. Flexible dates are fine while you decide. Once you’re travelling, you can reach us by phone or WhatsApp at any hour."
+    ],
+    "principles": [
+      [
+        "Time to wander",
+        "Free time belongs in a good route. Leave an afternoon open for a second coffee beside the Thu Bồn River or a longer swim off Neil Island when the water is clear."
+      ],
+      [
+        "Room to change your mind",
+        "Swap a hotel, add a night in Kyoto or drop a long drive in Kashmir. Your planner reworks the route and the quote so you can see each change before you book."
+      ],
+      [
+        "Help while you travel",
+        "If a ferry is cancelled or you need help reaching your hotel, call us or send a WhatsApp message. We’re available day and night while you’re away."
+      ]
+    ]
+  },
+  "guides": {
+    "vietnam": {
+      "lead": "Eat bún chả in Hanoi’s Old Quarter, wake to fishing boats on Hạ Long Bay and spend slow evenings by the river in Hội An before ending in Ho Chi Minh City.",
+      "meta": "Plan 9 days in Vietnam from Hanoi to Hạ Long Bay, Hội An and Ho Chi Minh City, with a night on the bay and an optional day in the Mekong Delta.",
+      "days": ["Days 1–2", "Days 3–4", "Days 5–7", "Days 8–9"],
+      "season": "March and April are mild in Hanoi and on the bay, with the heat building further south. September to November is pleasant in the north, though the central coast gets wetter as autumn goes on, so a spare day around Hội An helps.",
+      "tips": [
+        [
+          "Is one night on Hạ Long Bay enough?",
+          "One night gives you a sunset on deck, an early start on the water and time to kayak between the limestone islands. Add a second night if you’d like to reach the quieter waters of Lan Hạ Bay."
+        ],
+        [
+          "How do I get from Hanoi to Hội An?",
+          "Most people fly from Hanoi to Đà Nẵng in a little over an hour, then drive for less than an hour to Hội An. The overnight train is slower and suits travellers with time to spare."
+        ],
+        [
+          "Can I have clothes made in Hội An?",
+          "Yes, the town’s tailors are one of its best-known traditions. Place your order early in your stay so there is time for a fitting or two, and bring a photo of something you already love wearing."
+        ]
+      ]
+    },
+    "japan": {
+      "lead": "Ride the train from Tokyo to Osaka, stopping for a hot spring night in Hakone and early walks through Kyoto’s shrines before the canal-side stalls of Dōtonbori.",
+      "meta": "A 10-day Japan itinerary by train from Tokyo to Hakone, Kyoto, Nara and Osaka, with a ryokan night near Mount Fuji and an early Fushimi Inari walk.",
+      "days": ["Days 1–3", "Days 4–5", "Days 6–8", "Days 9–10"],
+      "season": "Cherry blossom usually arrives in late March, and Kyoto’s autumn colour peaks around mid to late November. Both seasons are busy, as is Golden Week around the start of May, so hotels and inns are worth booking early. Fuji is often clearest on cold mornings.",
+      "tips": [
+        [
+          "Should I send my luggage ahead?",
+          "Ask your hotel about forwarding your main case from Tokyo to Kyoto while you stop in Hakone with an overnight bag. Check the delivery time and whether your next hotel can receive it."
+        ],
+        [
+          "When is Mount Fuji easiest to see?",
+          "Clear views are most likely early in the morning during the cooler months. Cloud often gathers by midday and through much of summer, so an early start at Lake Ashi gives you the best chance."
+        ],
+        [
+          "What should I know about staying at a ryokan?",
+          "Dinner and breakfast are often served in traditional style, and you can wear the yukata provided around the inn. Wash before entering shared baths. Some baths restrict tattoos, so a room with a private bath may suit you."
+        ]
+      ]
+    },
+    "bali": {
+      "lead": "Start among the rice fields and woodcarvers of Ubud, climb Mount Batur before dawn, then cross to Nusa Penida’s cliffs and finish with the sunset kecak at Uluwatu.",
+      "meta": "An 8-day Bali itinerary from the rice terraces of Ubud to a Mount Batur sunrise, the cliffs of Nusa Penida and a sunset kecak dance at Uluwatu.",
+      "days": ["Days 1–3", "Day 4", "Days 5–6", "Days 7–8"],
+      "season": "April to October is Bali’s dry season, with long sunny days. Mornings around Batur and evenings in Ubud can feel cool, so pack a light layer. July and August are the busiest months, so villas and boat transfers are worth reserving early.",
+      "tips": [
+        [
+          "Is there an alternative to the sunrise trek?",
+          "Stay in Ubud overnight and drive out after breakfast for views across Lake Batur. It’s a good way to see the volcanic landscape if you prefer a later start."
+        ],
+        [
+          "Should I stay overnight on Nusa Penida?",
+          "A day trip usually covers one side of the island, often Kelingking and Broken Beach. Staying a night gives you the cliffs in softer light and time away from the busiest hours on its narrow roads."
+        ],
+        [
+          "What should I know before visiting Uluwatu Temple?",
+          "Arrive about an hour before sunset to find a seat for the kecak performance. Cover your knees with a sarong, usually provided at the entrance, and keep sunglasses and phones away from the temple’s monkeys."
+        ]
+      ]
+    },
+    "kashmir": {
+      "lead": "Wake on a houseboat on Dal Lake, ride the gondola above Gulmarg’s pines and follow the Lidder River through Pahalgam before a day in the meadows of Sonamarg.",
+      "meta": "A 7-day Kashmir itinerary with a houseboat night on Dal Lake in Srinagar, the Gulmarg gondola, Lidder Valley walks in Pahalgam and a day in Sonamarg.",
+      "days": ["Days 1–2", "Days 3–4", "Days 5–6", "Day 7"],
+      "season": "From March, spring blossom reaches Srinagar’s gardens, and summer opens up the high meadows around Pahalgam and Sonamarg. December to February brings snow to Gulmarg for skiing and sledging, though heavy falls can close higher roads. Pack warm layers in any month.",
+      "tips": [
+        [
+          "What is a night on a houseboat like?",
+          "Kashmir’s houseboats are moored cedar boats with carved panelling, a sitting room and bedrooms. A shikara brings you to the steps, vendors paddle past in the morning and the evenings on deck are quiet."
+        ],
+        [
+          "Which stage of the Gulmarg gondola should I take?",
+          "The first stage climbs to the meadow at Kongdori. The second continues up Apharwat, where the air is colder and thinner and the views stretch further. The upper stage can close in bad weather, so keep the day flexible."
+        ],
+        [
+          "What should I pack for Kashmir?",
+          "Bring layers in every season. Summer days can be warm while evenings turn cool quickly, and winter calls for thermals, gloves and waterproof boots. Modest clothing is appreciated at shrines and in Srinagar’s old city."
+        ]
+      ]
+    },
+    "andaman": {
+      "lead": "Begin with the history of Port Blair, then take the ferry to Havelock for Radhanagar’s sunsets, snorkel off Elephant Beach and end with low-tide walks on Neil Island.",
+      "meta": "A 7-day Andaman itinerary from Port Blair and Ross Island by ferry to Havelock’s Radhanagar Beach, snorkelling at Elephant Beach and Neil Island.",
+      "days": ["Days 1–2", "Days 3–4", "Day 5", "Days 6–7"],
+      "season": "October to May falls outside the main monsoon, with calmer seas for the ferries and clearer water for snorkelling. December to February is the most comfortable and the busiest. Crossings can change with the weather, so leave a gap before your flight home.",
+      "tips": [
+        [
+          "How do the ferries between the islands work?",
+          "Ferries connect Sri Vijaya Puram (Port Blair), Havelock and Neil Island. Look for Swaraj Dweep and Shaheed Dweep on tickets. Keep a night in Port Blair before your flight in case rough weather changes the crossing."
+        ],
+        [
+          "What if I’d rather stay out of the water?",
+          "Ask your planner about a glass-bottom boat trip or leave a morning free to walk the shore. Sea conditions can change the day’s plans, so check with the local operator before setting out."
+        ],
+        [
+          "Is the Cellular Jail light show worth seeing?",
+          "It is a moving introduction to the islands’ history. The evening show tells the story of the freedom fighters imprisoned there, so visit the museum in the afternoon and stay on as it gets dark."
+        ]
+      ]
+    },
+    "singapore": {
+      "lead": "Walk Marina Bay at dusk, watch the Supertrees light up and eat your way through Chinatown and Kampong Glam before a slow afternoon on Sentosa.",
+      "meta": "A 5-day Singapore itinerary covering Marina Bay, Gardens by the Bay, hawker food in Chinatown and Kampong Glam, then Sentosa and Jewel before you fly.",
+      "days": ["Day 1", "Day 2", "Day 3", "Days 4–5"],
+      "season": "Singapore is warm and humid all year. February to April is usually drier after the year-end rains. Expect short afternoon showers in any month. A morning in the gardens pairs well with a museum afternoon.",
+      "tips": [
+        [
+          "How do I order at a hawker centre?",
+          "Find a table first. Locals often reserve one with a packet of tissues. Order at each stall, pay as you go and return your tray afterwards. A long queue at lunchtime usually points to a reliable stall."
+        ],
+        [
+          "Do I need taxis to get around?",
+          "Rarely. The MRT reaches most stops on this route, and you can tap in with a contactless bank card. Taxis and ride-hailing apps help late at night or when you’re carrying luggage."
+        ],
+        [
+          "How much time should I leave for Jewel?",
+          "Allow two to three hours before check-in. Jewel sits beside Changi Airport’s terminals, with the Rain Vortex waterfall at its centre and terraced gardens rising around it. The waterfall is lit after dark, which suits an evening flight."
+        ]
+      ]
+    }
+  }
+}

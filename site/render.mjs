@@ -1,3 +1,5 @@
+import editorial from '../src/editorial.json' with { type: 'json' }
+import { information } from './information.mjs'
 import { readFileSync } from 'node:fs'
 import trips from '../src/trips.json' with { type: 'json' }
 
@@ -8,23 +10,30 @@ const emblem = template('../public/mercury.svg')
   .replace('#154d40', 'currentColor')
   .replace('<svg ', '<svg aria-hidden="true" ')
 const header = template('header.html')
-const home = template('home.html')
+const questions = template('questions.html')
+const home = template('home.html').replace('<!--questions-->', questions)
+const months = Array.from({ length: 12 }, (_, i) =>
+  new Date(2026, i, 1).toLocaleString('en-GB', { month: 'long' }),
+)
 const arrow = '<svg aria-hidden="true"><use href="#diagonal"/></svg>'
 export const escape = (s) =>
   s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 export const guidePath = (t) => '/destinations/' + t.id + '/'
-const cards = trips
-  .map(
-    (t) => `
-  <a class="trip" href="${guidePath(t)}">
+const cards = (directory = false) =>
+  trips
+    .map(
+      (t) => `
+  <a class="trip" data-months="${t.months.join(',')}" href="${guidePath(t)}">
     <div class="photo"><img src="/images/${t.id}.jpg" loading="lazy" alt=""></div>
-    <div class="trip-name"><h3>${escape(t.name)}</h3>${arrow}</div>
+    <div class="trip-name">${directory ? '<h2>' : '<h3>'}${escape(t.name)}${directory ? '</h2>' : '</h3>'}${arrow}</div>
     <span class="facts">${t.days} days <i></i> From $${t.price}</span>
+    ${directory ? `<span class="when">${t.season}</span>` : ''}
   </a>`,
-  )
-  .join('')
+    )
+    .join('')
 const plan = (label) => `<button class="pill green" data-plan>${label} ${arrow}</button>`
 function guide(t) {
+  const guide = editorial.guides[t.id]
   const next = trips[(trips.indexOf(t) + 1) % trips.length]
   return `
     <div class="cover" data-place="${t.id}">
@@ -45,20 +54,42 @@ function guide(t) {
       ${plan('Get a quote')}
     </div>
     <section class="journey space">
-      <div class="route-intro"><h2>Suggested itinerary</h2><p>${escape(t.intro)}</p></div>
+      <div class="route-intro"><h2>Suggested itinerary</h2><p>${escape(guide.lead)}</p>
+      <button class="share text-link" aria-live="polite"><svg viewBox="0 0 24 24"><path d="M8 9H5v12h14V9h-3M12 15V2m-5 5 5-5 5 5"/></svg><span>Share itinerary</span></button>
+      </div>
       <ol class="route">${t.route
         .map(
           ([place, detail], i) => `
-        <li><span>0${i + 1}</span><div><h3>${escape(place)}</h3><p>${escape(detail)}</p></div></li>`,
+        <li><span>${guide.days[i]}</span><div><h3>${escape(place)}</h3><p>${escape(detail)}</p></div></li>`,
         )
         .join('')}
       </ol>
+    </section>
+    <section class="tips space">
+      <div><img loading="lazy" src="/films/${t.id}.jpg" alt=""><h2>When to go</h2><p>${escape(guide.season)}</p></div>
+      <div><h2>Travel notes</h2>
+        ${guide.tips.map(([q, a]) => `<details><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join('')}
+        ${plan('Plan my trip')}
+      </div>
     </section>
     <a href="${guidePath(next)}" class="next-trip">
       <img src="/images/${next.id}.jpg" loading="lazy" alt="">
       <div><span>Next destination</span><strong>${escape(next.name)}</strong></div>
       <svg><use href="#arrow"/></svg>
     </a>`
+}
+
+function about({ lead, paragraphs, principles }) {
+  return `<!--header--><section class="about-page space">
+    <h1>About us</h1>
+    <div class="story"><div><p class="lead">${escape(lead)}</p>
+      ${paragraphs.map((p) => `<p>${escape(p)}</p>`).join('')}
+      ${plan('Talk to a planner')}</div>
+      <img src="/images/japan.jpg" alt="Two travellers exploring Kyoto’s streets at dusk"></div>
+    </section>
+    <section class="promise space"><h2>You pack, we plan.</h2>
+    <ol class="steps">${principles.map(([h, p]) => `<li><h3>${escape(h)}</h3><p>${escape(p)}</p></li>`).join('')}</ol>
+    </section>`
 }
 
 export function pages() {
@@ -68,7 +99,7 @@ export function pages() {
       title: 'Tailor-made holidays in Asia',
       description:
         'Plan a private holiday in Japan, Bali, Vietnam, Kashmir, Singapore or the Andaman Islands with Mercury Holidays. Explore routes and request a personalised quote.',
-      content: home.replace('<!--cards-->', cards),
+      content: home.replace('<!--cards-->', cards()),
     },
     {
       path: '/destinations/',
@@ -78,15 +109,41 @@ export function pages() {
       content: `
       <!--header--><section class="directory space"><div class="section-head">
       <h1>Destinations</h1><p>Compare routes, starting prices and the best time to visit each place.</p></div>
-      <div class="trips">${cards.replaceAll('<h3>', '<h2>').replaceAll('</h3>', '</h2>')}</div></section>`,
+      <div class="filter" hidden>
+        <label>Travel month<select id="month"><option value="">Any month</option>${months.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('')}</select></label>
+        <span role="status"></span>
+      </div>
+      <div class="trips">${cards(true)}</div></section>`,
     },
     ...trips.map((t) => ({
       path: guidePath(t),
       trip: t,
       title: t.name + ' holidays & itinerary',
-      description: t.intro,
+      description: editorial.guides[t.id].meta,
       content: guide(t),
     })),
+    {
+      path: '/about/',
+      title: 'About us',
+      description:
+        'Meet the approach behind Mercury Holidays. Our planners design private trips across Asia around your interests, dates and pace, with help while you travel.',
+      content: about(editorial.about),
+    },
+    {
+      path: '/contact/',
+      title: 'Contact our travel planners',
+      description:
+        'Reach Mercury Holidays by phone, WhatsApp or email. Share a trip idea, ask for a personalised quote or contact your planner while travelling.',
+      content: template('contact.html'),
+    },
+    {
+      path: '/faq/',
+      title: 'Trip planning FAQs',
+      description:
+        'Get answers about private holidays, pricing, flexible dates, itinerary changes, payment and support during your trip with Mercury Holidays.',
+      content: template('faq.html').replace('<!--questions-->', questions),
+    },
+    ...information,
     {
       path: '/404.html',
       title: 'Page not found',
@@ -122,6 +179,8 @@ export function render(shell, page) {
     html = html
       .replace(/<!--footer-start-->[\s\S]*?<!--footer-end-->/, '')
       .replace('<footer id="contact" class="space">', '<footer id="contact" class="space compact">')
+  if (page.path === '/contact/')
+    html = html.replace(/<div class="contact-info">[\s\S]*?(?=<div class="footer-links")/, '')
   let id = 0
   return html.replaceAll(/(<a [^>]*class="brand"[^>]*>)<\/a\s*>/g, (_, tag) => {
     id++

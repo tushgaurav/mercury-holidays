@@ -107,3 +107,39 @@ if (watch) {
     film.load()
   }
 }
+
+const month = document.querySelector<HTMLSelectElement>('#month')
+if (month) {
+  const filter = () => {
+    let count = 0
+    for (const trip of all('.directory .trip')) {
+      trip.hidden = !!month.value && !trip.dataset.months?.split(',').includes(month.value)
+      if (!trip.hidden) count++
+    }
+    $('.filter [role=status]').textContent = count + (count === 1 ? ' destination' : ' destinations')
+  }
+  $('.filter').hidden = false
+  month.onchange = filter
+  window.addEventListener('pageshow', filter)
+  filter()
+}
+
+const share = document.querySelector<HTMLButtonElement>('.share')
+if (share) {
+  let timer: number
+  share.onclick = async () => {
+    const url = location.origin + location.pathname
+    try {
+      if (navigator.share) return await navigator.share({ url, title: document.title })
+      await navigator.clipboard.writeText(url)
+      $('.share span').textContent = 'Link copied'
+      clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        $('.share span').textContent = 'Share itinerary'
+      }, 2100)
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') return
+      window.prompt('Copy this itinerary link', url)
+    }
+  }
+}

@@ -83,7 +83,7 @@ img {
   width: 0;
   height: 0;
 }
-svg:not(.brand svg) {
+:where(svg:not(.brand svg)) {
   width: 20px;
   height: 20px;
   fill: none;

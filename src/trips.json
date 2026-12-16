@@ -24,7 +24,8 @@
         "Ho Chi Minh City",
         "Visit the city’s markets or add a day on the narrow waterways of the Mekong Delta."
       ]
-    ]
+    ],
+    "months": [3, 4, 9, 10, 11]
   },
   {
     "id": "japan",
@@ -47,11 +48,9 @@
         "Kyoto & Nara",
         "Walk the torii paths of Fushimi Inari early in the morning. Take a day trip to Nara for Tōdai-ji and its resident deer."
       ],
-      [
-        "Osaka",
-        "End on Dōtonbori with hot takoyaki from a street stall beside the canal."
-      ]
-    ]
+      ["Osaka", "End on Dōtonbori with hot takoyaki from a street stall beside the canal."]
+    ],
+    "months": [3, 4, 5, 10, 11]
   },
   {
     "id": "bali",
@@ -62,23 +61,15 @@
     "season": "April–October",
     "intro": "Split your days between the rice terraces around Ubud and the breaks of the south coast.",
     "route": [
-      [
-        "Ubud",
-        "Walk through rice fields, meet local woodcarvers and try a Balinese cooking class."
-      ],
-      [
-        "Mount Batur",
-        "Set out before sunrise for the volcano or enjoy a quiet morning by the lake."
-      ],
-      [
-        "Nusa Penida",
-        "Take a boat to the island for its cliff views and clear coves."
-      ],
+      ["Ubud", "Walk through rice fields, meet local woodcarvers and try a Balinese cooking class."],
+      ["Mount Batur", "Set out before sunrise for the volcano or enjoy a quiet morning by the lake."],
+      ["Nusa Penida", "Take a boat to the island for its cliff views and clear coves."],
       [
         "Uluwatu",
         "Watch a kecak performance at sunset, then finish your trip with an unhurried beach day."
       ]
-    ]
+    ],
+    "months": [4, 5, 6, 7, 8, 9, 10]
   },
   {
     "id": "kashmir",
@@ -89,23 +80,15 @@
     "season": "March–August or December–February",
     "intro": "Spend your first night on a houseboat in Srinagar. Follow the river into the mountains from there.",
     "route": [
-      [
-        "Srinagar",
-        "Cross Dal Lake by shikara and explore the terraces of Nishat and Shalimar gardens."
-      ],
+      ["Srinagar", "Cross Dal Lake by shikara and explore the terraces of Nishat and Shalimar gardens."],
       [
         "Gulmarg",
         "Ride the gondola over pine forests for mountain views or plan a day on the snow in winter."
       ],
-      [
-        "Pahalgam",
-        "Follow the Lidder River to quiet trails and picnic spots in the valley."
-      ],
-      [
-        "Sonamarg",
-        "Add a day among the high meadows when the mountain road is open."
-      ]
-    ]
+      ["Pahalgam", "Follow the Lidder River to quiet trails and picnic spots in the valley."],
+      ["Sonamarg", "Add a day among the high meadows when the mountain road is open."]
+    ],
+    "months": [3, 4, 5, 6, 7, 8, 12, 1, 2]
   },
   {
     "id": "andaman",
@@ -116,23 +99,18 @@
     "season": "October–May",
     "intro": "Take the ferry from Port Blair to the reef-fringed islands of Havelock and Neil.",
     "route": [
-      [
-        "Port Blair",
-        "Visit Cellular Jail and take the short crossing to Ross Island."
-      ],
-      [
-        "Havelock Island",
-        "Swim at Radhanagar Beach and stay for the sunset beneath the tree line."
-      ],
+      ["Port Blair", "Visit Cellular Jail and take the short crossing to Ross Island."],
+      ["Havelock Island", "Swim at Radhanagar Beach and stay for the sunset beneath the tree line."],
       [
         "Elephant Beach",
         "Plan a snorkelling trip or a morning of water sports, depending on sea conditions."
       ],
       [
         "Neil Island",
-        "Explore the shore at low tide and settle in for a final evening by the sea."
+        "Explore the shore at low tide before returning to Port Blair for the night ahead of your flight."
       ]
-    ]
+    ],
+    "months": [10, 11, 12, 1, 2, 3, 4, 5]
   },
   {
     "id": "singapore",
@@ -143,10 +121,7 @@
     "season": "February–April or July–August",
     "intro": "Spend a few days eating your way through hawker centres and seeing the city from its waterfront.",
     "route": [
-      [
-        "Marina Bay",
-        "Walk the promenade at dusk and stop for a view of the skyline."
-      ],
+      ["Marina Bay", "Walk the promenade at dusk and stop for a view of the skyline."],
       [
         "Gardens by the Bay",
         "Explore the Cloud Forest and return for the evening light show in Supertree Grove."
@@ -159,6 +134,7 @@
         "Sentosa",
         "Choose an afternoon on the beach or a day at the theme park. Leave time for Jewel before you fly."
       ]
-    ]
+    ],
+    "months": [2, 3, 4, 7, 8]
   }
 ]
